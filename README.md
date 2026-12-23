@@ -7,7 +7,7 @@ It needs an Apple Silicon Mac with macOS 15 or later. The agents are not include
 ## Install
 
 ```sh
-brew install manueldiamond/tap/mmt
+brew install manueldiamond/tap/mm-tools
 ```
 
 ## First start
