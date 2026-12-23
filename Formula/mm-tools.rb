@@ -1,9 +1,9 @@
-class Mmt < Formula
+class MmTools < Formula
   desc "Terminal chat for the coding agents installed on your Mac"
   homepage "https://github.com/manueldiamond/homebrew-tap"
-  url "https://github.com/manueldiamond/homebrew-tap/releases/download/mmt-0.2.0/mmt-0.2.0-macos-arm64.tar.gz"
-  version "0.2.0"
-  sha256 "8c451549becf560d6e346247fbc0c5ca82a6458d1e3c7f201208469e0f711104"
+  url "https://github.com/manueldiamond/homebrew-tap/releases/download/mmt-0.2.1/mmt-0.2.1-macos-arm64.tar.gz"
+  version "0.2.1"
+  sha256 "5c1c5ec1e2c03dec571aaa09fdf36636aa8a5b5334a6b6a7ffa6d8392049c93f"
   license :cannot_represent
 
   depends_on arch: :arm64
