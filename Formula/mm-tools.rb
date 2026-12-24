@@ -1,9 +1,9 @@
 class MmTools < Formula
   desc "Terminal chat for the coding agents installed on your Mac"
   homepage "https://github.com/manueldiamond/homebrew-tap"
-  url "https://github.com/manueldiamond/homebrew-tap/releases/download/mmt-0.2.1/mmt-0.2.1-macos-arm64.tar.gz"
-  version "0.2.1"
-  sha256 "5c1c5ec1e2c03dec571aaa09fdf36636aa8a5b5334a6b6a7ffa6d8392049c93f"
+  url "https://github.com/manueldiamond/homebrew-tap/releases/download/mmt-0.3.0/mmt-0.3.0-macos-arm64.tar.gz"
+  version "0.3.0"
+  sha256 "f445ecf6065f231807e842328491cb859d3aec485893cb4e699a7a2efb048d3c"
   license :cannot_represent
 
   depends_on arch: :arm64
@@ -11,22 +11,26 @@ class MmTools < Formula
 
   def install
     bin.install "mmt", "mmt-voice"
+    # One program: the chat and the command line, under whichever name is typed.
+    bin.install_symlink bin/"mmt" => "mmtools"
+    bin.install_symlink bin/"mmt" => "mmcli"
     prefix.install "THIRD-PARTY-NOTICES"
   end
 
   def caveats
     <<~EOS
-      Run `mmt` to open it. It finds the coding agents already installed.
-      Run `mmt service install` to start it at login.
+      Run `mmt` to open the chat. The first time, it asks a few questions:
+      how freely agents may work, voice (a 1.2 GB download, off if you say
+      no), and starting at login.
 
-      The first start downloads voice models in the background: about 1.2 GB,
-      1.7 GB on disk. To skip them, put this line in
-      ~/.local/share/mmtools-suite/config.toml before the first start:
-        voice_worker = "off"
+      The same command is the command line: `mmt help` lists everything.
+      `mmtools` and `mmcli` are other names for it.
     EOS
   end
 
   test do
-    assert_equal version.to_s, shell_output("#{bin}/mmt version").strip
+    %w[mmt mmtools mmcli].each do |name|
+      assert_equal version.to_s, shell_output("#{bin}/#{name} version").strip
+    end
   end
 end
