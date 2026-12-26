@@ -1,9 +1,9 @@
 class MmTools < Formula
   desc "Terminal chat for the coding agents installed on your Mac"
   homepage "https://github.com/manueldiamond/homebrew-tap"
-  url "https://github.com/manueldiamond/homebrew-tap/releases/download/mmt-0.3.0/mmt-0.3.0-macos-arm64.tar.gz"
-  version "0.3.0"
-  sha256 "f445ecf6065f231807e842328491cb859d3aec485893cb4e699a7a2efb048d3c"
+  url "https://github.com/manueldiamond/homebrew-tap/releases/download/mmt-0.4.0/mmt-0.4.0-macos-arm64.tar.gz"
+  version "0.4.0"
+  sha256 "6b8c1c21ea2d05d39009e0f21f90021ea6c0304a5b9a8b857816c17726f7ccfa"
   license :cannot_represent
 
   depends_on arch: :arm64
@@ -20,11 +20,14 @@ class MmTools < Formula
   def caveats
     <<~EOS
       Run `mmt` to open the chat. The first time, it asks a few questions:
-      how freely agents may work, voice (a 1.2 GB download, off if you say
-      no), and starting at login.
+      how freely agents may work, voice (a 2 GB download, only if you say
+      yes), and starting at login. Then it says what is missing here.
 
-      The same command is the command line: `mmt help` lists everything.
-      `mmtools` and `mmcli` are other names for it.
+      Coming from another Mac: `mmt export` there, `mmt import <file>` here.
+
+      To remove it, stop it first, or macOS keeps trying to start it:
+        mmt service remove; mmt down; brew uninstall mm-tools
+      Chats and settings stay in ~/.local/share/mmtools-suite.
     EOS
   end
 
